@@ -1,3 +1,4 @@
+import csv
 import unittest
 
 from indices_climaticos import calcular_indices
@@ -38,6 +39,17 @@ class CalcularIndicesTest(unittest.TestCase):
         ]
 
         with self.assertRaisesRegex(ValueError, "Tmin não pode ser maior"):
+            calcular_indices(observacoes)
+
+    def test_rejeita_campos_extras(self):
+        observacoes = csv.DictReader(
+            [
+                "data,precipitacao_mm,tmin_c,tmax_c",
+                "2024-01-01,0,1,2,campo extra",
+            ]
+        )
+
+        with self.assertRaisesRegex(ValueError, "Número de campos inválido"):
             calcular_indices(observacoes)
 
     def test_rejeita_arquivo_sem_observacoes(self):

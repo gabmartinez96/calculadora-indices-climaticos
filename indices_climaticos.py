@@ -11,6 +11,9 @@ def calcular_indices(observacoes: Iterable[dict[str, str]]) -> dict[str, float |
     datas = set()
 
     for numero_linha, observacao in enumerate(observacoes, start=2):
+        if None in observacao:
+            raise ValueError(f"Número de campos inválido na linha {numero_linha}.")
+
         try:
             dia = date.fromisoformat(observacao["data"].strip())
             precipitacao = float(observacao["precipitacao_mm"])
